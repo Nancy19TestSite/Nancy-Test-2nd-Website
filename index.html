@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit Ribbon | Babies</title>
+<meta name="description" content="Petit Ribbon: clothes for babies, toddlers, mothers and lolita-style teens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #fffdfb;
+    --ink: #2b1a24;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Nunito", system-ui, sans-serif;
+  }
+
+  /* One theme per page */
+  body[data-page="babies"]   { --bg:#e6f1f9; --accent:#8fbbdc; --deep:#21425c; }
+  body[data-page="toddlers"] { --bg:#fff2c2; --accent:#f2b63d; --deep:#5a3b00; }
+  body[data-page="mothers"]  { --bg:#f6e2de; --accent:#c98b8b; --deep:#5a2b33; }
+  body[data-page="lolita"]   { --bg:#fbd3e4; --accent:#e5589a; --deep:#4a1230; --display:"Cormorant Garamond", Georgia, serif; }
+  body[data-page="contact"]  { --bg:#e9e2f6; --accent:#9d88d1; --deep:#2d2050; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--deep);
+    background: var(--bg);
+    line-height: 1.6;
+    transition: background .4s ease;
+  }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; border-radius: 6px; }
+
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--paper); padding: 8px 14px; border-radius: 8px; z-index: 50; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- Header / nav ---------- */
+  header.top {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+    padding: 18px clamp(16px, 4vw, 48px);
+  }
+  .brand {
+    font-family: var(--display); font-weight: 700; font-size: 1.7rem;
+    text-decoration: none; display: flex; align-items: center; gap: 10px;
+  }
+  .brand svg { width: 34px; height: 34px; }
+  nav.tabs { display: flex; gap: 8px; flex: 1; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs a {
+    white-space: nowrap; text-decoration: none; font-weight: 800; font-size: .95rem;
+    padding: 9px 18px; border-radius: 999px 999px 999px 4px;
+    background: var(--paper); border: 2px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+  }
+  nav.tabs a:hover { transform: translateY(-2px); }
+  nav.tabs a[aria-current="page"] { background: var(--deep); color: var(--paper); }
+  .bag {
+    font: inherit; font-weight: 800; cursor: pointer;
+    background: var(--paper); color: var(--deep); border: 2px solid var(--deep);
+    padding: 8px 16px; border-radius: 999px;
+  }
+
+  /* ---------- Hero with clothesline ---------- */
+  .hero { padding: 24px clamp(16px, 4vw, 48px) 0; max-width: 1200px; margin: 0 auto; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); max-width: 14ch; font-weight: 700; }
+  body[data-page="lolita"] .hero h1 { font-style: italic; }
+  .hero p.lead { font-size: 1.15rem; max-width: 52ch; margin: 16px 0 0; }
+
+  .line-wrap { position: relative; margin-top: 28px; padding-top: 6px; }
+  .line-wrap::before {
+    content: ""; position: absolute; left: -4vw; right: -4vw; top: 6px; height: 0;
+    border-top: 3px solid var(--deep); border-radius: 50%;
+  }
+  .hung { display: flex; justify-content: space-around; gap: 12px; padding: 0 4px; }
+  .hung figure {
+    margin: 0; width: clamp(92px, 24vw, 190px); position: relative; padding-top: 18px;
+    transform-origin: 50% 0;
+    animation: sway 2.6s ease-in-out 2 both;
+  }
+  .hung figure:nth-child(2) { animation-delay: .25s; }
+  .hung figure:nth-child(3) { animation-delay: .5s; }
+  .hung figure::before { /* clothes peg */
+    content: ""; position: absolute; top: 0; left: 50%; width: 12px; height: 28px;
+    margin-left: -6px; background: var(--paper); border: 2px solid var(--deep); border-radius: 4px; z-index: 2;
+  }
+  .hung svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 0 rgba(0,0,0,.06)); }
+  @keyframes sway {
+    0% { transform: rotate(0); } 25% { transform: rotate(3.5deg); }
+    75% { transform: rotate(-3deg); } 100% { transform: rotate(0); }
+  }
+
+  /* ---------- Shop section ---------- */
+  .shop {
+    position: relative; background: var(--paper); margin-top: 56px;
+    padding: 56px clamp(16px, 4vw, 48px) 72px;
+  }
+  .shop::before { /* scalloped edge */
+    content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
+    background: radial-gradient(circle at 12px 12px, var(--paper) 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x;
+  }
+  .shop-inner { max-width: 1200px; margin: 0 auto; }
+  .shop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
+  .shop-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .shop-head p { margin: 4px 0 0; max-width: 56ch; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: inherit; font-weight: 800; cursor: pointer; color: var(--deep);
+    background: transparent; border: 2px solid var(--deep); padding: 6px 16px; border-radius: 999px;
+  }
+  .chip[aria-pressed="true"] { background: var(--deep); color: var(--paper); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 24px; }
+  .card { display: flex; flex-direction: column; }
+  .tile {
+    aspect-ratio: 1; border-radius: 120px 120px 18px 18px; /* arched, like a shop window */
+    background: color-mix(in srgb, var(--c) 32%, white);
+    display: grid; place-items: center; padding: 18%;
+  }
+  .tile svg { width: 100%; height: 100%; }
+  .card h3 { font-size: 1.35rem; margin-top: 14px; }
+  .card .meta { margin: 2px 0 0; font-size: .92rem; opacity: .85; }
+  .buy { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .price { font-weight: 800; font-size: 1.15rem; }
+  .add {
+    font: inherit; font-weight: 800; font-size: .9rem; cursor: pointer;
+    background: var(--deep); color: var(--paper); border: 0; padding: 8px 16px; border-radius: 999px;
+    transition: transform .12s ease;
+  }
+  .add:active { transform: scale(.94); }
+
+  .note {
+    margin-top: 48px; padding: 22px 26px; border-radius: 22px 22px 22px 4px;
+    background: var(--bg); max-width: 760px;
+  }
+  .note strong { font-family: var(--display); font-size: 1.25rem; display: block; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  form { display: grid; gap: 16px; }
+  label { font-weight: 800; display: grid; gap: 6px; }
+  input, select, textarea {
+    font: inherit; color: var(--deep); background: #fff;
+    border: 2px solid var(--deep); border-radius: 14px; padding: 12px 14px; width: 100%;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  .send {
+    font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; justify-self: start;
+    background: var(--deep); color: var(--paper); border: 0; padding: 13px 28px; border-radius: 999px;
+  }
+  .details { background: var(--bg); border-radius: 24px; padding: 26px 28px; align-self: start; }
+  .details h3 { font-size: 1.5rem; margin-bottom: 10px; }
+  .details dl { margin: 0; }
+  .details dt { font-weight: 800; margin-top: 14px; }
+  .details dd { margin: 0; }
+  .sent { background: var(--bg); border-radius: 18px; padding: 18px 22px; font-weight: 800; }
+
+  footer { padding: 28px clamp(16px, 4vw, 48px) 40px; text-align: center; font-size: .92rem; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%);
+    background: var(--deep); color: var(--paper); padding: 12px 22px; border-radius: 999px;
+    font-weight: 800; transition: transform .25s ease; z-index: 60;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .tile { border-radius: 90px 90px 16px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+
+<body data-page="babies">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Fabric patterns used by the garment drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="p-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.8" fill="#fff" fill-opacity=".75"/></pattern>
+    <pattern id="p-stripes" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="4" fill="#fff" fill-opacity=".6"/></pattern>
+    <pattern id="p-gingham" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#fff" fill-opacity=".45"/><rect width="12" height="6" fill="#fff" fill-opacity=".45"/></pattern>
+    <pattern id="p-hearts" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 12 L4.2 8 A2.4 2.4 0 0 1 8 5 A2.4 2.4 0 0 1 11.8 8 Z" fill="#fff" fill-opacity=".7"/></pattern>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#babies" aria-label="Petit Ribbon home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20 L4 10 L4 30 Z M20 20 L36 10 L36 30 Z" fill="var(--accent)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="4.5" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/></svg>
+    Petit Ribbon
+  </a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#babies">Babies</a>
+    <a href="#toddlers">Toddlers</a>
+    <a href="#mothers">Mothers</a>
+    <a href="#lolita">Teen Lolita</a>
+    <a href="#contact">Contact us</a>
+  </nav>
+  <button class="bag" type="button" id="bag">Bag (0)</button>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer>© 2026 Petit Ribbon. Made with soft fabrics and small stitches.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Garment drawings ---------- */
+const SHAPES = {
+  onesie:   { d: "M30 12 L42 12 Q50 22 58 12 L70 12 L90 28 L80 42 L70 36 L70 62 Q70 72 62 74 L62 86 L52 86 L50 78 L48 86 L38 86 L38 74 Q30 72 30 62 L30 36 L20 42 L10 28 Z",
+              extra: '<circle cx="50" cy="80" r="1.6" fill="currentColor"/>' },
+  dress:    { d: "M36 10 L44 10 Q50 18 56 10 L64 10 L66 36 L80 88 Q50 97 20 88 L34 36 Z",
+              extra: '<path d="M34 36 L66 36" stroke="currentColor" stroke-width="2"/>' },
+  overalls: { d: "M32 10 L40 10 L40 28 L60 28 L60 10 L68 10 L68 34 L72 50 L66 90 L53 90 L50 58 L47 90 L34 90 L28 50 L32 34 Z",
+              extra: '<circle cx="40" cy="30" r="2" fill="currentColor"/><circle cx="60" cy="30" r="2" fill="currentColor"/>' },
+  top:      { d: "M34 14 Q50 26 66 14 L90 30 L80 46 L70 40 L70 88 L30 88 L30 40 L20 46 L10 30 Z",
+              extra: '<path d="M50 24 L50 88" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4"/>' },
+  skirt:    { d: "M32 20 L68 20 L90 88 L10 88 Z",
+              extra: '<path d="M32 28 L68 28" stroke="currentColor" stroke-width="2"/>' },
+  bonnet:   { d: "M20 72 Q14 28 50 20 Q86 28 80 72 Q50 62 20 72 Z",
+              extra: '<g transform="translate(50 70)"><path d="M0 0 L-13 -8 L-13 8 Z M0 0 L13 -8 L13 8 Z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle r="3.4" fill="currentColor"/></g>' },
+  jsk:      { d: "M34 8 L40 8 L42 30 L58 30 L60 8 L66 8 L68 34 L90 90 Q84 96 78 90 Q72 96 66 90 Q60 96 54 90 Q48 96 42 90 Q36 96 30 90 Q24 96 18 90 L10 90 L32 34 Z",
+              extra: '<g transform="translate(50 36)"><path d="M0 0 L-13 -8 L-13 8 Z M0 0 L13 -8 L13 8 Z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle r="3.4" fill="currentColor"/></g>' },
+  blouse:   { d: "M32 12 Q50 24 68 12 L92 32 L82 48 L72 42 L72 88 L28 88 L28 42 L18 48 L8 32 Z",
+              extra: '<path d="M38 22 Q50 34 62 22 M44 40 L56 40 M44 50 L56 50 M44 60 L56 60" stroke="currentColor" stroke-width="2" fill="none"/>' },
+  headbow:  { d: "M50 50 L10 26 Q4 50 10 74 Z M50 50 L90 26 Q96 50 90 74 Z",
+              extra: '<rect x="42" y="38" width="16" height="24" rx="5" fill="#fff" stroke="currentColor" stroke-width="2.5"/>' }
+};
+
+function garment(shape, color, pattern, label) {
+  const s = SHAPES[shape];
+  const overlay = pattern && pattern !== "plain"
+    ? `<path d="${s.d}" fill="url(#p-${pattern})"/>` : "";
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${label}" style="color:var(--deep)">
+    <path d="${s.d}" fill="${color}" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+    ${overlay}${s.extra}</svg>`;
+}
+
+/* ---------- Content ---------- */
+const PAGES = {
+  babies: {
+    title: "Babies",
+    h1: "Soft things for the smallest people.",
+    lead: "Breathable organic cotton in sizes newborn to 18 months, with snaps in the right places for 3 a.m. changes.",
+    shopTitle: "Babies, 0–18 months",
+    shopText: "Every piece is pre-washed and tagless so it feels gentle from the very first wear.",
+    note: ["Sizing tip", "Babies grow fast. If your little one is between sizes, pick the larger one and fold the cuffs."],
+    items: [
+      ["Cloud Snap Onesie", "onesie", "#9cc7e6", "dots", "Organic cotton · NB–12 m", 18],
+      ["Bunny Ear Bonnet", "bonnet", "#f7c5d5", "plain", "Knit with ribbon ties · 0–12 m", 12],
+      ["Tiny Overalls", "overalls", "#f4d78c", "stripes", "Soft twill · 3–18 m", 24],
+      ["Ruffle Bodysuit", "onesie", "#f7c5d5", "gingham", "Stretch cotton · NB–12 m", 20],
+      ["Little Knit Cardigan", "top", "#b8dcc2", "plain", "Wooden buttons · 3–18 m", 26],
+      ["Sleepy Stripe Suit", "onesie", "#c9b8ea", "stripes", "Footed, zip front · NB–9 m", 22]
+    ]
+  },
+  toddlers: {
+    title: "Toddlers",
+    h1: "Built for puddles, climbing and spinning.",
+    lead: "Tough stitching and stretchy waists in sizes 1 to 4 years, because clothes should keep up with them.",
+    shopTitle: "Toddlers, 1–4 years",
+    shopText: "Reinforced knees, easy pull-on styles and colors that hide a little jam.",
+    note: ["Wash and wear", "All toddler pieces are machine washable at 40°C and tumble dry safe."],
+    items: [
+      ["Playground Overalls", "overalls", "#f2b63d", "plain", "Reinforced knees · 1–4 y", 29],
+      ["Daisy Pinafore", "dress", "#f7c5d5", "dots", "Cotton poplin · 1–4 y", 27],
+      ["Rainy Day Tee", "top", "#9cc7e6", "stripes", "Soft jersey · 1–4 y", 16],
+      ["Twirl Skirt", "skirt", "#c9b8ea", "hearts", "Elastic waist · 1–4 y", 22],
+      ["Sailor Stripe Top", "top", "#f08f7a", "stripes", "Boat neck · 1–4 y", 19],
+      ["Picnic Gingham Dress", "dress", "#b8dcc2", "gingham", "Pocket on the front · 1–4 y", 28]
+    ]
+  },
+  mothers: {
+    title: "Mothers",
+    h1: "Comfortable enough for the whole day.",
+    lead: "Easy dresses, nursing-friendly tops and layers that move from school gate to dinner, sizes XS to XL.",
+    shopTitle: "Mothers, XS–XL",
+    shopText: "Many styles come in matching versions for your little ones, so you can dress alike on special days.",
+    note: ["Matching sets", "Look for the Mini-Me tag. The Garden Midi Dress has a toddler pinafore cut from the same fabric."],
+    items: [
+      ["Wrap Nursing Top", "top", "#c98b8b", "plain", "Hidden side openings · XS–XL", 38],
+      ["Garden Midi Dress", "dress", "#b8dcc2", "dots", "Mini-Me match available · XS–XL", 54],
+      ["Weekend Cardigan", "blouse", "#e8c9b0", "plain", "Brushed knit · XS–XL", 48],
+      ["Linen Pleat Skirt", "skirt", "#9cc7e6", "plain", "Pockets, soft waistband · XS–XL", 42],
+      ["Everyday Overalls", "overalls", "#c9b8ea", "plain", "Relaxed fit · XS–XL", 59],
+      ["Stripe Lounge Tee", "top", "#f4d78c", "stripes", "Maternity friendly · XS–XL", 29]
+    ]
+  },
+  lolita: {
+    title: "Teen Lolita",
+    h1: "Ribbons, lace and a little drama.",
+    lead: "Lolita-inspired pieces cut for teens, sizes XS to L. Pick sweet, classic or gothic and build a full coordinate.",
+    shopTitle: "Teen Lolita, XS–L",
+    shopText: "Choose a style to filter. Every dress has hidden pockets and a lined bodice so it is as comfortable as it is pretty.",
+    note: ["Build the look", "A petticoat adds the classic bell shape. Pair it with any JSK, then finish with a headbow."],
+    filters: ["All", "Sweet", "Classic", "Gothic"],
+    items: [
+      ["Strawberry Cream JSK", "jsk", "#f6a3c2", "hearts", "Sweet · lace hem · XS–L", 78, "Sweet"],
+      ["Midnight Rose JSK", "jsk", "#6b2e57", "plain", "Gothic · velvet trim · XS–L", 86, "Gothic"],
+      ["Tea Party Blouse", "blouse", "#fff1f6", "plain", "Classic · peter pan collar · XS–L", 44, "Classic"],
+      ["Petticoat Skirt", "skirt", "#fbd3e4", "dots", "Classic · 3 tiers of tulle · XS–L", 52, "Classic"],
+      ["Ribbon Headbow", "headbow", "#e5589a", "plain", "Sweet · clip and band · one size", 16, "Sweet"],
+      ["Lace Cuff Cardigan", "top", "#4a1230", "plain", "Gothic · pearl buttons · XS–L", 58, "Gothic"],
+      ["Sailor Bow JSK", "jsk", "#9cc7e6", "stripes", "Classic · adjustable straps · XS–L", 74, "Classic"],
+      ["Cherry Sweet Skirt", "skirt", "#f08f7a", "gingham", "Sweet · bow waist · XS–L", 48, "Sweet"]
+    ]
+  }
+};
+
+const mix = [
+  ["onesie", "#9cc7e6", "dots", "Baby onesie"],
+  ["dress", "#f2b63d", "gingham", "Toddler dress"],
+  ["jsk", "#f6a3c2", "hearts", "Lolita jumper skirt"]
+];
+
+/* ---------- Rendering ---------- */
+const main = document.getElementById("main");
+const bagBtn = document.getElementById("bag");
+const toast = document.getElementById("toast");
+let bag = 0, toastTimer;
+
+function say(msg) {
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function hero(h1, lead, hung) {
+  const figs = hung.map(([shape, color, pat, label]) =>
+    `<figure>${garment(shape, color, pat, label)}</figure>`).join("");
+  return `<section class="hero">
+    <h1 id="page-title" tabindex="-1">${h1}</h1>
+    <p class="lead">${lead}</p>
+    <div class="line-wrap"><div class="hung">${figs}</div></div>
+  </section>`;
+}
+
+function cards(items, filter) {
+  return items
+    .filter(it => !filter || filter === "All" || it[6] === filter)
+    .map(([name, shape, color, pat, meta, price]) => `
+      <article class="card">
+        <div class="tile" style="--c:${color}">${garment(shape, color, pat, name)}</div>
+        <h3>${name}</h3>
+        <p class="meta">${meta}</p>
+        <div class="buy">
+          <span class="price">$${price}</span>
+          <button class="add" type="button" data-name="${name}">Add to bag</button>
+        </div>
+      </article>`).join("");
+}
+
+function renderShop(key) {
+  const p = PAGES[key];
+  const chips = p.filters
+    ? `<div class="chips" role="group" aria-label="Filter by style">${p.filters.map((f, i) =>
+        `<button class="chip" type="button" aria-pressed="${i === 0}" data-filter="${f}">${f}</button>`).join("")}</div>`
+    : "";
+  main.innerHTML = hero(p.h1, p.lead, p.items.slice(0, 3).map(i => [i[1], i[2], i[3], i[0]])) + `
+    <section class="shop" aria-labelledby="shop-title">
+      <div class="shop-inner">
+        <div class="shop-head">
+          <div><h2 id="shop-title">${p.shopTitle}</h2><p>${p.shopText}</p></div>
+          ${chips}
+        </div>
+        <div class="grid" id="grid">${cards(p.items)}</div>
+        <div class="note"><strong>${p.note[0]}</strong>${p.note[1]}</div>
+      </div>
+    </section>`;
+
+  const grid = document.getElementById("grid");
+  main.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+    main.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b === btn));
+    grid.innerHTML = cards(p.items, btn.dataset.filter);
+  }));
+  grid.addEventListener("click", e => {
+    const b = e.target.closest(".add");
+    if (!b) return;
+    bag++; bagBtn.textContent = `Bag (${bag})`;
+    say(`${b.dataset.name} added to your bag`);
+  });
+}
+
+function renderContact() {
+  main.innerHTML = hero("Say hello. We read every note.",
+    "Questions about sizing, matching sets or an order? Send us a message and we will reply within two working days.", mix) + `
+    <section class="shop" aria-labelledby="shop-title">
+      <div class="shop-inner contact-grid">
+        <div>
+          <h2 id="shop-title" style="margin-bottom:20px">Send us a message</h2>
+          <form id="form">
+            <label>Your name <input name="name" required autocomplete="name"></label>
+            <label>Email address <input name="email" type="email" required autocomplete="email"></label>
+            <label>What is this about?
+              <select name="topic">
+                <option>Sizing help</option>
+                <option>An order</option>
+                <option>Matching mother and child sets</option>
+                <option>Teen Lolita styling</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>Message <textarea name="message" required></textarea></label>
+            <button class="send" type="submit">Send message</button>
+          </form>
+        </div>
+        <aside class="details" aria-label="Shop details">
+          <h3>Visit or write</h3>
+          <dl>
+            <dt>Studio and shop</dt><dd>123 Ribbon Lane, Your City</dd>
+            <dt>Opening hours</dt><dd>Tue–Sat, 10:00–18:00<br>Sun, 12:00–17:00</dd>
+            <dt>Email</dt><dd><a href="mailto:hello@petitribbon.example">hello@petitribbon.example</a></dd>
+            <dt>Phone</dt><dd>+00 000 000 000</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>`;
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = new FormData(e.target).get("name");
+    e.target.outerHTML = `<p class="sent" role="status">Thank you, ${name.replace(/[<>&]/g, "")}. Your message is sent and we will reply soon.</p>`;
+  });
+}
+
+/* ---------- Router ---------- */
+function route() {
+  const key = (location.hash || "#babies").slice(1);
+  const page = PAGES[key] ? key : key === "contact" ? "contact" : "babies";
+  document.body.dataset.page = page;
+  document.title = `Petit Ribbon | ${page === "contact" ? "Contact us" : PAGES[page].title}`;
+  document.querySelectorAll("nav.tabs a").forEach(a =>
+    a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + page));
+  document.querySelectorAll("nav.tabs a").forEach(a => {
+    if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "page");
+  });
+  page === "contact" ? renderContact() : renderShop(page);
+  window.scrollTo(0, 0);
+  const t = document.getElementById("page-title");
+  if (t) t.focus({ preventScroll: true });
+}
+bagBtn.addEventListener("click", () => say(bag ? `You have ${bag} item${bag > 1 ? "s" : ""} in your bag` : "Your bag is empty. Add something soft."));
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
